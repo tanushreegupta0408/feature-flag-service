@@ -1,3 +1,15 @@
+# Feature Flag Service ⚙️
+
+[![Java](https://img.shields.io/badge/Java-17-orange)]()
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen)]()
+[![Build](https://img.shields.io/badge/Build-Maven-blue)]()
+
+A lightweight **feature flag service** built with **Java + Spring Boot**, supporting:
+- CRUD APIs for feature flags
+- Percentage-based rollouts (e.g. enable feature for 20% of users)
+- User-level flag evaluation using hash-based bucketing
+- H2 in-memory database via Spring Data JPA
+
 # Feature Flag Service
 
 A simple **Feature Flag Service** built with **Java + Spring Boot** that lets you:
