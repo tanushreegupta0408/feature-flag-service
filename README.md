@@ -61,33 +61,6 @@ This allows:
       │   id | key | description | %         │
       └──────────────────────────────────────┘
 
-**Workflow Diagram**
-
-    ┌─────────────────────────┐
-    │  User opens dashboard  │
-    └─────────────┬──────────┘
-                  │
-                  ▼
- ┌─────────────────────────────────┐
- │ Client requests flag value      │
- │ GET /api/flags/new-dashboard    │
- └─────────────────┬───────────────┘
-                   │
-                   ▼
- ┌────────────────────────────────────────────┐
- │ Feature Flag Service checks:               │
- │  • Is flag enabled?                        │
- │  • What is rollout percentage?             │
- │  • Should this user get the feature?       │
- └─────────────────┬──────────────────────────┘
-                   │
-                   ▼
- ┌─────────────────────────────────┐
- │ Client shows new or old UI      │
- └─────────────────────────────────┘
-
-
-
 ## 🚀 Tech Stack
 
 - **Language:** Java
