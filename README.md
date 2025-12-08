@@ -4,24 +4,89 @@
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen)]()
 [![Build](https://img.shields.io/badge/Build-Maven-blue)]()
 
-A lightweight **feature flag service** built with **Java + Spring Boot**, supporting:
-- CRUD APIs for feature flags
-- Percentage-based rollouts (e.g. enable feature for 20% of users)
-- User-level flag evaluation using hash-based bucketing
-- H2 in-memory database via Spring Data JPA
+## 🎯 Real-World Use Case
 
-# Feature Flag Service
+### 📱 Progressive Rollout for a New Dashboard Feature
 
-A simple **Feature Flag Service** built with **Java + Spring Boot** that lets you:
+Your product team wants to release a new analytics dashboard. Instead of pushing it to every user at once, you can:
 
-- Create and manage feature flags
-- Control rollout percentage (e.g., enable feature for 20% of users)
-- Evaluate whether a feature is ON/OFF for a given user
-- Store flags in an in-memory H2 database
+1. Create a flag: `new-dashboard`
+2. Set rollout percentage → **20%**
+3. Let your frontend/backend query:
+4. 4. Only 20% of users see the new dashboard  
+5. If something breaks → instantly disable the flag with **zero redeploy**
 
-This is a backend-focused project suitable for showcasing Java/Spring Boot skills on a resume or GitHub.
+This allows:
+
+- 🧪 Safe testing in production  
+- 🔄 Gradual rollout (20% → 50% → 100%)  
+- 🏃 Quick rollback  
+- 🎯 A/B testing  
+- 🔐 Premium-only feature gating  
+- 🌍 Regional releases  
 
 ---
+
+## 🎉 Additional Use Cases
+
+- **A/B Testing** UI variations  
+- **Dark Launching** backend APIs  
+- **Premium Features** accessible only to paying subscribers  
+- **QA-Only or Internal Features**  
+- **Canary Releases** for risky features  
+- **Geographic Rollouts** (enable US-only features first)  
+
+---
+
+## 📊 High-Level Architecture
+            ┌──────────────────────┐
+            │ Client Application   │
+            │ (Web, Mobile, API)   │
+            └───────┬──────────────┘
+                    │
+                    │  GET /api/flags/{key}
+                    ▼
+      ┌────────────────────────────────────┐
+      │      Feature Flag Service API       │
+      │                                      │
+      │  - Stores all feature flags          │
+      │  - Controls rollout percentage       │
+      │  - Evaluates user eligibility        │
+      │  - Returns flag: enabled/disabled    │
+      └───────────────┬──────────────────────┘
+                      │
+                      ▼
+      ┌──────────────────────────────────────┐
+      │     Flag Storage (H2/Postgres)       │
+      │   id | key | description | %         │
+      └──────────────────────────────────────┘
+
+**Workflow Diagram**
+
+    ┌─────────────────────────┐
+    │  User opens dashboard  │
+    └─────────────┬──────────┘
+                  │
+                  ▼
+ ┌─────────────────────────────────┐
+ │ Client requests flag value      │
+ │ GET /api/flags/new-dashboard    │
+ └─────────────────┬───────────────┘
+                   │
+                   ▼
+ ┌────────────────────────────────────────────┐
+ │ Feature Flag Service checks:               │
+ │  • Is flag enabled?                        │
+ │  • What is rollout percentage?             │
+ │  • Should this user get the feature?       │
+ └─────────────────┬──────────────────────────┘
+                   │
+                   ▼
+ ┌─────────────────────────────────┐
+ │ Client shows new or old UI      │
+ └─────────────────────────────────┘
+
+
 
 ## 🚀 Tech Stack
 
